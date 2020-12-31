@@ -11,9 +11,9 @@ Kubernetes (k8s) is a free and open-source container orchestration tool. It is u
 
 Following are the details of my lab setup:
 
-    Machine 1 (Ubuntu 20.04 LTS Server) – K8s-master – 192.168.64.24
-    Machine 2 (Ubuntu 20.04 LTS Server) – K8s-node-0 – 192.168.64.25
-    Machine 3 (Ubuntu 20.04 LTS Server) – K8s-node-1 – 192.168.64.26
+    Machine 1 (Ubuntu 20.04 LTS Server) – K8smaster – 192.168.64.24
+    Machine 2 (Ubuntu 20.04 LTS Server) – K8snode0 – 192.168.64.25
+    Machine 3 (Ubuntu 20.04 LTS Server) – K8snode1 – 192.168.64.26
 
 Now let’s jump into the Kubernetes installation steps
 
@@ -30,7 +30,7 @@ Add the following entries in /etc/hosts files on each node,
     $ nano /etc/hosts
     192.168.64.24 k8smaster
     192.168.64.25 k8snode0
-    192.168.64.26 k8snode2
+    192.168.64.26 k8snode1
 
 ## Step 2) Install Docker (Container Runtime) on all 3 nodes
 
@@ -79,3 +79,55 @@ it should look like 1.18.x-00, where x is the latest patch
 
     $ sudo apt install -y kubelet kubectl kubeadm=1.18.x-00
 
+## Step 4) Initialize Kubernetes Cluster using kubeadm (from master node)
+
+Login to your master node (k8s-master) and run below ‘kubeadm init‘ command to initialize Kubernetes cluster,
+
+    $ sudo kubeadm init
+
+Once the cluster is initialized successfully, we will get the following output
+[ screenshot]
+
+To start using the cluster as a regular user, let’s execute the following commands, commands are already there in output just copy paste them.
+
+    k8smaster:~$  mkdir -p $HOME/.kube
+    k8smaster:~$  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+    k8smaster:~$  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Now Join the worker nodes (k8snode0/k8snode1) to cluster, command to join the cluster is already there in the output. Copy “kubeadm join” command and paste it on both nodes (worker nodes).
+
+Login to Node-0 and run following command,
+
+    k8snode0:~$ sudo kubeadm join 192.168.64.24:6443 --token xxxxxyyyyyxxxxx --discovery-token-ca-cert-hash sha256:xxxxxxxxxxxxxyyyyyyyyyyyyzzzzzzzzzzz
+
+Login to Node-0 and run following command,
+
+    k8snode1:~$ sudo kubeadm join 192.168.64.24:6443 --token xxxxxyyyyyxxxxx --discovery-token-ca-cert-hash sha256:xxxxxxxxxxxxxyyyyyyyyyyyyzzzzzzzzzzz
+
+From the master node run “kubectl get nodes” command to verify nodes status
+
+    k8smaster:~$  kubectl get nodes
+    k8smaster:~$  kubectl get nodes -o wide
+
+[screenshot] 
+
+As we can see both worker nodes and master node have joined the cluster, but status of each node is “NotReady”. To make the status “Ready” we must deploy Container Network Interface (CNI) based Pod network add-ons like calico, kube-router and weave-net. As the name suggests, pod network add-ons allow pods to communicate each other.
+
+## Step 5) Deploy Calico Pod Network Add-on (Master Node)
+
+From the master node, run the following command to install Calico pod network add-on,
+
+    k8smaster:~$ kubectl apply -f https://docs.projectcalico.org/v3.14/manifests/calico.yaml
+
+Once it has been deployed successfully then nodes status will become ready, let’s re-run kubectl command to verify nodes status
+
+    k8smaster:~$  kubectl get nodes
+    k8smaster:~$  kubectl get nodes -o wide
+
+[screenshot] 
+
+Run below command to verify status of pods from all namespaces
+
+    k8smaster:~$  kubectl get pods --all-namespaces
+
+Perfect, above confirms that all the pods are running and are in healthy state. Let’s try to deploy pods, service and deployments to see whether our Kubernetes cluster is working fine or not.
