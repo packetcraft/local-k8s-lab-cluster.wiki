@@ -132,7 +132,26 @@ spec:
           serviceName: nginx-service
           servicePort: 80
 ```
+save and close the file.
+
+Execute beneath kubectl command to create above ingress resource,
+
+    k8smaster:~$  kubectl create -f myweb-ingress.yaml
+
+Run following to verify the status of above created ingress resource
+
+    k8smaster:~$  kubectl get ingress name-based-virtualhost-ingress
+    k8smaster:~$  kubectl describe ingress name-based-virtualhost-ingress
 
 
+Before accessing these urls from outside of the cluster please make sure to add the following entries in hosts file of your system from where you intended to access these.
 
+    $ sudo nano /etc/hosts
+    192.168.1.190                httpd.example.com
+    192.168.1.190                nginx.example.com
+
+Now try to access these URLs from web browser, type
+
+    http://httpd.example.com
+    http://nginx.example.com
 
