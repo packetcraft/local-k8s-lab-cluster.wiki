@@ -49,16 +49,85 @@ addresses:
 Once the configMap is created, MetalLB will be active. Time to try it out!
 
 ## Test MetalLB
+
 You can test the new MetalLB configuration by deploying a sample application - **Azure Vote**
 ````
-k8smaster:~$ git clone https://github.com/Azure-Samples/azure-voting-app-redis
-k8smaster:~$ cd azure-voting-app-redis/
-k8smaster:~/azure-voting-app-redis$ kubectl create namespace azure-vote
-k8smaster:~/azure-voting-app-redis$ kubectl apply -f azure-vote-all-in-one-redis.yaml -n azure-vote
-k8smaster:~/azure-voting-app-redis$ kubectl get svc -n azure-vote
+# git clone https://github.com/Azure-Samples/azure-voting-app-redis
+# cd azure-voting-app-redis/
+$ kubectl create namespace azure-vote
+$ kubectl apply -f azure-vote-all-in-one-redis.yaml -n azure-vote
+$ kubectl get svc -n azure-vote
 ````
 
-wait for the **EXTERNAL-IP** to be populated for the Service.  Open this IP in browser... 
+wait till the **EXTERNAL-IP** is assigned to the azure-vote-front pod
+
+    open http://<external-ip>/
+
+## Deploy Sock-Shop microservices app
+
+````
+kubectl create namespace sock-shop   
+kubectl apply -f sock-shop.yaml   
+kubectl get svc -n sock-shop 
+````
+
+wait till the **EXTERNAL-IP** is assigned to the front-end pod
+
+    open http://<external-ip>/
+
+## Deploy a sample Crypto miner
+
+create a Deployment file yaml file
+````
+$ nano xmrig-k8s.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+ name: xmrig
+ labels:
+   name: xmrig
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ namespace: xmrig
+ name: xmrig-deployment
+ labels:
+   app: xmrig
+spec:
+ replicas: 1
+ selector:
+   matchLabels:
+     app: xmrig
+ template:
+   metadata:
+     labels:
+       app: xmrig
+   spec:
+     containers:
+       - name: xmrig
+         image: brannondorsey/alpine-xmrig:v2.14.1
+         imagePullPolicy: Always
+         command:
+           - ./xmrig
+           - --donate-level
+           - '1'
+           - --max-cpu-usage
+           - '25'
+           - -o
+           - xmr.pool.minergate.1.1.1.1:45700
+           - -u
+           - temp@dump.com
+````
+
+Deploy the sample miner with dummy credentials
+
+    $ kubectl apply -f xmrig.yaml
+    $ kubectl delete -f xmrig.yaml
+
+
+
 
 
 
