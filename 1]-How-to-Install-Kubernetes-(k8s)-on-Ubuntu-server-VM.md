@@ -64,7 +64,7 @@ Update the apt package index, and List the versions available in your repo:
     $ sudo apt-get update
     $ apt-cache madison docker-ce
 
-Install a specific version using the version string from the second column, for example, 5:18.09.1~3-0~ubuntu-xenial.
+Install a specific version using the version string from the second column, for example, **5:18.09.1~3-0~ubuntu-xenial**.
 
 $ sudo apt-get install docker-ce=<VERSION_STRING> docker-ce-cli=<VERSION_STRING> containerd.io
 
