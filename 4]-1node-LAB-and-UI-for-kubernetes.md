@@ -31,18 +31,6 @@ This will deploy the Portainer application and create an external load balancer 
     open http://<external-ip>:9000/
 
 
-## Deploy Sock-Shop microservices app
-
-````
-$ kubectl create namespace sock-shop   
-$ kubectl apply -f sock-shop.yaml   
-$ kubectl get svc -n sock-shop 
-````
-
-wait till the **EXTERNAL-IP** is assigned to the front-end pod
-
-    open http://<external-ip>/
-
 ## Deploy a sample Crypto miner
 
 create a Deployment file yaml file
