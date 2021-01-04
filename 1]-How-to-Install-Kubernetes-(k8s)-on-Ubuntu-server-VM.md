@@ -66,7 +66,7 @@ Update the apt package index, and List the versions available in your repo:
 
 Install a specific version using the version string from the second column, for example, **5:18.09.1~3-0~ubuntu-xenial**.
 
-$ sudo apt-get install docker-ce=<VERSION_STRING> docker-ce-cli=<VERSION_STRING> containerd.io
+    $ sudo apt-get install docker-ce=<VERSION_STRING> docker-ce-cli=<VERSION_STRING> containerd.io
 
 Now start and enable docker service on each node using beneath systemctl command,
 
