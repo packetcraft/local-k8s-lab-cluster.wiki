@@ -24,5 +24,10 @@ If your cloud provider supports external load balancers, you can use the followi
 
     $ curl -LO https://raw.githubusercontent.com/portainer/portainer-k8s/master/portainer.yaml
     $ kubectl apply -f portainer.yaml
+    $ kubectl get svc --all-namespaces
 
-This will deploy the Portainer application and create an external load balancer which you'll be able to use to access Portainer on port 9000.
+This will deploy the Portainer application and create an external load balancer which you'll be able to use to access Portainer on port 9000. wait till the EXTERNAL-IP is assigned
+ 
+    open http://<external-ip>:9000/
+
+
