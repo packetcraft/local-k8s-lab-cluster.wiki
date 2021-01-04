@@ -60,7 +60,7 @@ To disable swap, edit /etc/fstab file and comment out the line which includes en
 To enable the ip forwarding permanently, edit the file “/etc/sysctl.conf” and look for line “net.ipv4.ip_forward=1” and un-comment it. After making the changes in the file, execute the following command
 
     $ sudo sysctl -p
-    $ nano /etc/sysctl.conf
+    $ sudo nano /etc/sysctl.conf
       (uncomment line >>  net.ipv4.ip_forward = 1)
       (Save & exit the file)
 
