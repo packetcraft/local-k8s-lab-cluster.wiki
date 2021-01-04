@@ -49,7 +49,7 @@ addresses:
 Once the configMap is created, MetalLB will be active. Time to try it out!
 
 ## Test MetalLB
-You can test the new MetalLB configuration by deploying a sample application 
+You can test the new MetalLB configuration by deploying a sample application - **Azure Vote**
 ````
 k8smaster:~$ git clone https://github.com/Azure-Samples/azure-voting-app-redis
 k8smaster:~$ cd azure-voting-app-redis/
