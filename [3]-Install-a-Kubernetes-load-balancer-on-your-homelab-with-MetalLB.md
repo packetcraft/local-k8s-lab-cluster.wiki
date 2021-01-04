@@ -25,7 +25,7 @@ MetalLB needs one last bit of setup: a configMap with details of the addresses i
 create a configMap to tell MetalLB to use that pool of addresses:
 ````
 # Create the config map
-$ cat <<EOF | kubectl create -f -
+k8smaster:~$ cat <<EOF | kubectl create -f -
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -51,11 +51,11 @@ Once the configMap is created, MetalLB will be active. Time to try it out!
 ## Test MetalLB
 You can test the new MetalLB configuration by deploying a sample application 
 ````
-git clone https://github.com/Azure-Samples/azure-voting-app-redis
-cd azure-voting-app-redis/
-kubectl create namespace azure-vote
-kubectl apply -f azure-vote-all-in-one-redis.yaml -n azure-vote
-kubectl get svc -n azure-vote
+k8smaster:~$ git clone https://github.com/Azure-Samples/azure-voting-app-redis
+k8smaster:~$ cd azure-voting-app-redis/
+k8smaster:~$ kubectl create namespace azure-vote
+k8smaster:~$ kubectl apply -f azure-vote-all-in-one-redis.yaml -n azure-vote
+k8smaster:~$ kubectl get svc -n azure-vote
 ````
 
 
