@@ -15,7 +15,7 @@ You can re-Taint the master again
 
     $ kubectl taint nodes master  node-role.kubernetes.io/master:NoSchedule
 
-## Portainer 
+## Portainer for UI to Kubernetes
 Portainer is a lightweight management UI which allows you to easily manage your Kubernetes, Docker host or Swarm cluster. read more >> [https://github.com/portainer/portainer-k8s](https://github.com/portainer/portainer-k8s)
 
 Portainer allows you to manage your Kubernetes, Docker stacks, containers, images, volumes, networks and more ! It is compatible with the standalone Docker engine and with Docker Swarm.
