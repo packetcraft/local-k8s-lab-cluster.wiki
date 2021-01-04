@@ -119,6 +119,10 @@ From the master node, run the following command to install Calico pod network ad
 
     k8smaster:~$ kubectl apply -f https://docs.projectcalico.org/v3.14/manifests/calico.yaml
 
+Check the staus of calico pods, wait till they have  STATUS as Running 
+
+    k8smaster:~$  kubectl get pods --all-namespaces
+
 Once it has been deployed successfully then nodes status will become ready, let’s re-run kubectl command to verify nodes status
 
     k8smaster:~$  kubectl get nodes
