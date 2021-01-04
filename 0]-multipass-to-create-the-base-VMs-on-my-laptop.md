@@ -7,18 +7,4 @@ Launch an ubuntu VM on you laptop with multipass
     $ multipass launch --name k8master --cpus 2 --mem 3g --disk 20g 20.04
     $ multipass connect k8master
 
-## Remove Taint from Master k8s node 
-By Default the pods are not schudeled on Master Node, If you want to schedule onto master node, you need remove taint in master node.
-
-List all taints on kubernetes nodes
-
-    $ kubectl get nodes -o json | jq '.items[].spec.taints'
-
-Remove taint from master
-
-    $ kubectl taint nodes master  node-role.kubernetes.io/master:NoSchedule-
-
-You can re-Taint the master again 
-
-    $ kubectl taint nodes master  node-role.kubernetes.io/master:NoSchedule
 
