@@ -34,9 +34,9 @@ This will deploy the Portainer application and create an external load balancer 
 ## Deploy Sock-Shop microservices app
 
 ````
-kubectl create namespace sock-shop   
-kubectl apply -f sock-shop.yaml   
-kubectl get svc -n sock-shop 
+$ kubectl create namespace sock-shop   
+$ kubectl apply -f sock-shop.yaml   
+$ kubectl get svc -n sock-shop 
 ````
 
 wait till the **EXTERNAL-IP** is assigned to the front-end pod
