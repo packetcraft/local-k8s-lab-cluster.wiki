@@ -53,9 +53,9 @@ You can test the new MetalLB configuration by deploying a sample application - *
 ````
 k8smaster:~$ git clone https://github.com/Azure-Samples/azure-voting-app-redis
 k8smaster:~$ cd azure-voting-app-redis/
-k8smaster:~$ kubectl create namespace azure-vote
-k8smaster:~$ kubectl apply -f azure-vote-all-in-one-redis.yaml -n azure-vote
-k8smaster:~$ kubectl get svc -n azure-vote
+k8smaster:~/azure-voting-app-redis$ kubectl create namespace azure-vote
+k8smaster:~/azure-voting-app-redis$ kubectl apply -f azure-vote-all-in-one-redis.yaml -n azure-vote
+k8smaster:~/azure-voting-app-redis$ kubectl get svc -n azure-vote
 ````
 
 wait for the **EXTERNAL-IP** to be populated for the Service.  Open this IP in browser... 
