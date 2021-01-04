@@ -39,6 +39,7 @@ Create a service using beneath command and expose above created pod on port 80,
     k8smaster:~$ kubectl describe service http-service
 
 Delete the PoD
+
     k8smaster:~$ kubectl delete service http-service
     k8smaster:~$ kubectl delete pod http-web
 
