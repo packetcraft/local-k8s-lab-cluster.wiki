@@ -34,10 +34,39 @@ Add the following entries in /etc/hosts files on each node,
 
 ## Step 2) Install Docker (Container Runtime) on all 3 nodes
 
-Login to each node and run the following commands to install docker,
+Login to each node and run the following commands to install docker, to update the apt package index and install packages to allow apt to use a repository over HTTPS:
 
     $ sudo apt update
-    $ sudo apt install -y docker.io
+    $ sudo apt-get install \
+        apt-transport-https \
+        ca-certificates \
+        curl \
+        gnupg-agent \
+        software-properties-common
+
+Add Docker’s official GPG key:
+
+    $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+Verify that you now have the key with the fingerprint **9DC8 5822 9FC7 DD38 854A  E2D8 8D81 803C 0EBF CD88**, by searching for the last 8 characters of the fingerprint.
+
+    $ sudo apt-key fingerprint 0EBFCD88
+
+Use the following command to set up the stable repository.
+
+    $ sudo add-apt-repository \
+       "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+       $(lsb_release -cs) \
+       stable"
+
+Update the apt package index, and List the versions available in your repo:
+
+    $ sudo apt-get update
+    $ apt-cache madison docker-ce
+
+Install a specific version using the version string from the second column, for example, 5:18.09.1~3-0~ubuntu-xenial.
+
+$ sudo apt-get install docker-ce=<VERSION_STRING> docker-ce-cli=<VERSION_STRING> containerd.io
 
 Now start and enable docker service on each node using beneath systemctl command,
 
@@ -48,6 +77,10 @@ Run the following command to verify the status of docker service and its version
     $ systemctl status docker
     (ctrl-c to exit)
     $ docker --version
+
+Verify that Docker Engine is installed correctly by running the hello-world image.
+
+    $ sudo docker run hello-world
 
 ## Step 3) Disable swap and enable IP forwarding on all nodes
 
