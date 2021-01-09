@@ -67,6 +67,7 @@ Update the apt package index, and List the versions available in your repo:
 Install a specific version using the version string from the second column, for example, **5:18.09.1~3-0~ubuntu-xenial**.
 
     $ sudo apt-get install docker-ce=<VERSION_STRING> docker-ce-cli=<VERSION_STRING> containerd.io
+    # sudo apt-get install docker-ce=5:19.03.14~3-0~ubuntu-focal docker-ce-cli=5:19.03.14~3-0~ubuntu-focal containerd.io
 
 Now start and enable docker service on each node using beneath systemctl command,
 
@@ -110,9 +111,9 @@ Run the following commands on all 3 nodes to install kubectl , kubelet and kubea
 find the preferred version in the list
 it should look like 1.19.x-00, where x is the latest patch
 
-    $ sudo apt install -y kubelet=1.19.x-00 kubectl=1.19.x-00 kubeadm=1.18.x-00
+    $ sudo apt install -y kubelet=1.19.x-00 kubectl=1.19.x-00 kubeadm=1.19.x-00
 
-## Step 4) Initialize Kubernetes Cluster using kubeadm (from master node)
+## Step 5) Initialize Kubernetes Cluster using kubeadm (from master node)
 
 Login to your master node (k8s-master) and run below ‘kubeadm init‘ command to initialize Kubernetes cluster,
     $ sudo kubeadm config images pull
@@ -146,7 +147,7 @@ From the master node run “kubectl get nodes” command to verify nodes status
 
 As we can see both worker nodes and master node have joined the cluster, but status of each node is “NotReady”. To make the status “Ready” we must deploy Container Network Interface (CNI) based Pod network add-ons like calico, kube-router and weave-net. As the name suggests, pod network add-ons allow pods to communicate each other.
 
-## Step 5) Deploy Calico Pod Network Add-on (Master Node)
+## Step 6) Deploy Calico Pod Network Add-on (Master Node)
 
 From the master node, run the following command to install Calico pod network add-on,
 
