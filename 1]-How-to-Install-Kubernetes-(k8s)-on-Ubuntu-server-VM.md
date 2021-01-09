@@ -87,6 +87,7 @@ Verify that Docker Engine is installed correctly by running the hello-world imag
 
 To disable swap, edit /etc/fstab file and comment out the line which includes entry either swap partition or swap file
 
+    $ sudo swapoff -a
     $ sudo nano /etc/fstab
       (comment out any lines which includes entry either swap partition or swap file)
       (Save & exit the file)
