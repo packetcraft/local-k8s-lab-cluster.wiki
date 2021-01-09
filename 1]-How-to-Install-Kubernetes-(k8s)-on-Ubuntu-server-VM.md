@@ -116,8 +116,9 @@ it should look like 1.19.x-00, where x is the latest patch
 ## Step 5) Initialize Kubernetes Cluster using kubeadm (from master node)
 
 Login to your master node (k8s-master) and run below ‘kubeadm init‘ command to initialize Kubernetes cluster,
-    $ sudo kubeadm config images pull
-    $ sudo kubeadm init
+
+    k8smaster:~$  sudo kubeadm config images pull
+    k8smaster:~$  sudo kubeadm init
 
 Once the cluster is initialized successfully, we will get the following output
 [ screenshot]
