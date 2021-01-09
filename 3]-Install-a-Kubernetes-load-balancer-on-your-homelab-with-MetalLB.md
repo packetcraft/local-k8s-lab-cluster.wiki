@@ -25,7 +25,7 @@ MetalLB needs one last bit of setup: a configMap with details of the addresses i
 create a configMap to tell MetalLB to use that pool of addresses:
 ````
 # Create the config map
-**k8smaster:~$** cat <<EOF | kubectl create -f -
+k8smaster:~$ cat <<EOF | kubectl create -f -
 apiVersion: v1
 kind: ConfigMap
 metadata:
