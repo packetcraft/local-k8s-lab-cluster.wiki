@@ -37,15 +37,10 @@ data:
     - name: address-pool-1
       protocol: layer2
       addresses:
-      - 192.168.2.128/25
+      - 192.168.56.200-192.168.56.250
 EOF
 ````
 
-The example configMap above uses CIDR notation, but the list of addresses can also be specified as a range:
-````
-addresses:
- - 192.168.2.128-192.168.2.254
-````
 Once the configMap is created, MetalLB will be active. Time to try it out!
 
 ## Test MetalLB
