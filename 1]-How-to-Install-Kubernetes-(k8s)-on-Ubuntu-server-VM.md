@@ -179,10 +179,10 @@ List all taints on kubernetes nodes
 
 Remove taint from master
 
-    kubectl taint nodes master  node-role.kubernetes.io/master:NoSchedule-
+    kubectl taint nodes k8smaster  node-role.kubernetes.io/master:NoSchedule-
 
 If later you want to Taint the master again
 
-    kubectl taint nodes master  node-role.kubernetes.io/master:NoSchedule
+    kubectl taint nodes k8smaster  node-role.kubernetes.io/master:NoSchedule
 
 
