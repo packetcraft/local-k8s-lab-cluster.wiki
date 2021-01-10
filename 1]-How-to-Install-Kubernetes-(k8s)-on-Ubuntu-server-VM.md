@@ -171,3 +171,18 @@ Run below command to verify status of pods from all namespaces
     k8smaster:~$  kubectl get pods --all-namespaces
 
 Perfect, above confirms that all the pods are running and are in healthy state. Let’s try to deploy pods, service and deployments to see whether our Kubernetes cluster is working fine or not.
+
+### if you want to run a single node cluster / or allow pods to be scheduled master
+List all taints on kubernetes nodes
+
+    kubectl get nodes -o json | jq '.items[].spec.taints'
+
+Remove taint from master
+
+    kubectl taint nodes master  node-role.kubernetes.io/master:NoSchedule-
+
+If later you want to Taint the master again
+
+    kubectl taint nodes master  node-role.kubernetes.io/master:NoSchedule
+
+
