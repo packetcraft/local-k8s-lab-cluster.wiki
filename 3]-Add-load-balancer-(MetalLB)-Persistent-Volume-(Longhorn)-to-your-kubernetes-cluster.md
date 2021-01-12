@@ -58,3 +58,24 @@ wait till the **EXTERNAL-IP** is assigned to the azure-vote-front pod
 
     open http://<external-ip>/
 
+## Set up a storage solution
+List the StorageClasses in your cluster:
+
+    $ kubectl get storageclass
+
+You will want to have more flexibility than provided by Kubernetes default storage types like hostPath and local. We will use Rancher Labs' recent contribution to the storage fray - a new OSS project called Longhorn. One great thing about it is that it can just use directory paths of already-formatted disk. So I am easily able to mount partitions and even use directory paths mounted on root if I want - and not have to set up raw partitions. This is just ideal for a non-production home lab situation.
+
+Simple Kubectl way to install
+
+    $ kubectl apply -f https://raw.githubusercontent.com/longhorn/longhorn/master/deploy/longhorn.yaml
+
+One thing I did to make things simpler is to set the longhorn storage class to be the default on my cluster. Make sure the relevant annotation for the storage class is set to true
+````
+    annotations:
+      storageclass.kubernetes.io/is-default-class: "true"
+````
+Now when you or one of your managed packages creates a PersistentVolumeClaim, Longhorn will generate the volume from the disk you have allocated for its use - with automatic replication, monitoring and options for backup and restore!
+
+
+
+
