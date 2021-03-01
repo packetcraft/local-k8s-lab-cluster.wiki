@@ -1,4 +1,4 @@
-# How to Install Kubernetes (k8s) on Ubuntu server VM
+# How to Install Kubernetes (Docker) on Ubuntu server VM
 
 Kubernetes (k8s) is a free and open-source container orchestration tool. It is used for deploying, scaling and managing containerized based applications. In my lab setup (on my laptop) I have used three Ubuntu 20.04 LTS server machines. 
 
