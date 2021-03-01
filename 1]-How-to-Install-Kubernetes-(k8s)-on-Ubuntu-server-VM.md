@@ -111,9 +111,9 @@ Run the following commands on all 3 nodes to install kubectl , kubelet and kubea
     $ apt-cache madison kubeadm
 
 find the preferred version in the list
-it should look like 1.19.x-00, where x is the latest patch
+it should look like 1.18.x-00, where x is the latest patch
 
-    $ sudo apt install -y kubelet=1.19.x-00 kubectl=1.19.x-00 kubeadm=1.19.x-00
+    $ sudo apt install -y kubelet=1.18.x-00 kubectl=1.18.x-00 kubeadm=1.18.x-00
 
 ## Step 5) Initialize Kubernetes Cluster using kubeadm (from master node)
 
