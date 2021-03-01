@@ -74,6 +74,9 @@ One thing I did to make things simpler is to set the longhorn storage class to b
     annotations:
       storageclass.kubernetes.io/is-default-class: "true"
 ````
+
+kubectl patch storageclass standard -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+
 Now when you or one of your managed packages creates a PersistentVolumeClaim, Longhorn will generate the volume from the disk you have allocated for its use - with automatic replication, monitoring and options for backup and restore!
 
 
