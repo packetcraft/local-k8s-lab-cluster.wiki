@@ -57,6 +57,8 @@ $ kubectl get svc -n azure-vote
 wait till the **EXTERNAL-IP** is assigned to the azure-vote-front pod
 
     open http://<external-ip>/
+    # sudo apt-get install elinks
+    # elinks <<azure-vore-front External IP>>
 
 ## Set up a storage solution
 List the StorageClasses in your cluster:
