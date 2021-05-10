@@ -3,6 +3,7 @@
 
 $ nano hello-world-lb.yaml
 
+'''
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -24,7 +25,7 @@ spec:
         name: hello-world
         ports:
         - containerPort: 8080
-
+'''
 
 =======
 
