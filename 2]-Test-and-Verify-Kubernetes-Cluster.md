@@ -1,3 +1,33 @@
+
+# Creating a service for an application deployment
+
+$ nano hello-world-lb.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/name: load-balancer-example
+  name: hello-world
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: load-balancer-example
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: load-balancer-example
+    spec:
+      containers:
+      - image: gcr.io/google-samples/node-hello:1.0
+        name: hello-world
+        ports:
+        - containerPort: 8080
+
+
+=======
+
 # create a deployment nginx-web and scale it up
 Let’s create a deployment named nginx-web with nginx container image in the default namespace, run the following kubectl command from the master node,
 
