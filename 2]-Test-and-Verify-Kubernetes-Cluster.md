@@ -11,7 +11,7 @@ metadata:
     app.kubernetes.io/name: load-balancer-example
   name: hello-world
 spec:
-  replicas: 5
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/name: load-balancer-example
@@ -26,6 +26,14 @@ spec:
         ports:
         - containerPort: 8080
 ```
+## Run a Hello World application in your cluster:
+
+    k8smaster:~$ kubectl apply -f hello-world-lb.yaml
+
+The preceding command creates a Deployment and an associated ReplicaSet. The ReplicaSet has five Pods each of which runs the Hello World application.
+
+## Display information about the Deployment:
+
 
 =======
 
