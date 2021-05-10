@@ -26,13 +26,30 @@ spec:
         ports:
         - containerPort: 8080
 ```
-## Run a Hello World application in your cluster:
+### Run a Hello World application in your cluster:
 
     k8smaster:~$ kubectl apply -f hello-world-lb.yaml
 
 The preceding command creates a Deployment and an associated ReplicaSet. The ReplicaSet has five Pods each of which runs the Hello World application.
 
-## Display information about the Deployment:
+### Display information about the Deployment:
+
+    k8smaster:~$ kubectl get deployments hello-world
+    k8smaster:~$ kubectl describe deployments hello-world
+
+### Display information about your ReplicaSet objects:
+
+    k8smaster:~$ kubectl get replicasets
+    k8smaster:~$ kubectl describe replicasets
+
+### Create a Service object that exposes the deployment:
+
+    k8smaster:~$ kubectl expose deployment hello-world --type=LoadBalancer --name=my-service
+
+### Display information about the Service:
+
+    k8smaster:~$ kubectl get services my-service
+
 
 
 =======
