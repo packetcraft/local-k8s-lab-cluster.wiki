@@ -50,6 +50,20 @@ The preceding command creates a Deployment and an associated ReplicaSet. The Rep
 
     k8smaster:~$ kubectl get services my-service
 
+### Display detailed information about the Service:
+
+    k8smaster:~$ kubectl describe services my-service
+
+In the preceding output, you can see that the service has several endpoints:  172.16.145.227:8080,172.16.145.228:8080,172.16.145.229:8080 + 2 more. These are internal addresses of the pods that are running the Hello World application. To verify these are pod addresses, enter this command:
+
+    k8smaster:~$ kubectl get pods --output=wide
+
+Use the external IP address (LoadBalancer Ingress) to access the Hello World application:
+
+    curl http://192.168.56.201:8080/
+
+
+
 
 
 =======
