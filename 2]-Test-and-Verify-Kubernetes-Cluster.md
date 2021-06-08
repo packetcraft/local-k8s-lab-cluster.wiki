@@ -62,7 +62,18 @@ Use the external IP address (LoadBalancer Ingress) to access the Hello World app
 
     curl http://192.168.56.201:8080/
 
+Let’s scale up the deployment, set replicas as 3. Run the following command,
 
+    k8smaster:~$ kubectl scale --replicas=3 deployment hello-world
+
+Now verify status of your deployment using following commands,
+
+    k8smaster:~$ kubectl get deployments.apps hello-world
+    k8smaster:~$ kubectl describe deployments.apps hello-world
+
+Above confirms that nginx based deployment has been scale up successfully. 
+
+    k8smaster:~$ kubectl delete deployments.apps hello-world
 
 
 
