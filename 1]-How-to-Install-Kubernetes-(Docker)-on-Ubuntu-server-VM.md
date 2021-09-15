@@ -118,6 +118,8 @@ it should look like 1.18.x-00, where x is the latest patch
 
     $ sudo apt install -y kubelet=1.18.x-00 kubectl=1.18.x-00 kubeadm=1.18.x-00
 
+    $ sudo apt install -y kubelet=1.18.20-00 kubectl=1.18.20-00 kubeadm=1.18.20-00
+
 ## Step 5) Initialize Kubernetes Cluster using kubeadm (from master node)
 
 Login to your master node (k8s-master) and run below ‘kubeadm init‘ command to initialize Kubernetes cluster,
