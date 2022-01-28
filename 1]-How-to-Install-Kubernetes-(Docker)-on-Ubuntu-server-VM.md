@@ -63,12 +63,16 @@ Update the apt package index, and List the versions available in your repo:
 
     $ sudo apt-get update
     $ apt-cache madison docker-ce
+    $ apt-cache madison docker-ce-cli
 
 Install a specific version using the version string from the second column, for example, **5:18.09.1~3-0~ubuntu-xenial**.
 
     $ sudo apt-get install docker-ce=<VERSION_STRING> docker-ce-cli=<VERSION_STRING> containerd.io
+    
     (for ubuntu 20.04)# 
-    $sudo apt-get install docker-ce=5:19.03.15~3-0~ubuntu-focal docker-ce-cli=5:19.03.15~3-0~ubuntu-focal containerd.io
+    $ sudo apt-get install docker-ce=5:19.03.15~3-0~ubuntu-focal docker-ce-cli=5:19.03.15~3-0~ubuntu-focal containerd.io
+    $ sudo apt-get install docker-ce=5:20.10.12~3-0~ubuntu-focal docker-ce-cli=5:20.10.12~3-0~ubuntu-focal containerd.io
+
     (for ubuntu 18.04) 
     $sudo apt-get install docker-ce=5:19.03.15~3-0~ubuntu-bionic docker-ce-cli=5:19.03.15~3-0~ubuntu-bionic containerd.io
     $sudo apt-get install docker-ce=5:20.10.12~3-0~ubuntu-bionic docker-ce-cli=5:20.10.12~3-0~ubuntu-bionic containerd.io
