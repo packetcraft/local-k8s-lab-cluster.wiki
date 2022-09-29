@@ -8,3 +8,4 @@ Launch an ubuntu VM on you laptop with multipass
     $ multipass connect k8master
 
 
+or launch a VM with Ubuntu Server 22.04.1
